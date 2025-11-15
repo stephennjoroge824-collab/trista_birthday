@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Trista</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #6a5af9, #c86bfa);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1 {
+  font-size: 32px;
+  margin-top: 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  width: 90%;
+  max-width: 400px;
+  padding: 15px;
+  margin: 10px auto;
+  display: block;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  background: white;
+  color: #6a5af9;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#output {
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.6;
+  padding: 10px;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Picture styling */
+#tristaPic {
+  width: 80%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 2s ease;
+}
+
+/* Confetti */
+.confetti {
+  position: absolute; /* absolute so it falls over the picture */
+  width: 10px;
+  height: 10px;
+  animation: fall 3s linear infinite;
+  z-index: 2; /* above everything */
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy 17th Birthday, Trista! 🎂</h1>
+<p>Made with love.</p>
+
+<!-- Picture placeholder -->
+<img id="tristaPic" src="trista_photo.jpg" alt="Steve and Trista">
+
+<audio id="music" src="die_with_a_smile.mp3"></audio>
+
+<button onclick="playMusic()">▶ Play Birthday Song</button>
+<button onclick="showMessage()">💖 Affectionate Birthday Message</button>
+<button onclick="countdown()">📅 Birthday Countdown</button>
+<button onclick="magicTrick()">🔮 Magic Age Trick</button>
+<button onclick="birthdayGuess()">🎂 Birthday Guess Trick</button>
+
+<div id="output"></div>
+
+<script>
+function confetti() {
+    const container = document.body;
+    for (let i = 0; i < 40; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = ["#ffeb3b", "#ff4081", "#00e5ff", "#69f0ae"][Math.floor(Math.random()*4)];
+        c.style.animationDuration = (Math.random()*2 + 2) + "s";
+        container.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+function playMusic() {
+    let audio = document.getElementById("music");
+    audio.play();
+    confetti();
+}
+
+function showMessage() {
+    confetti();
+    document.getElementById("output").innerHTML = `
+    <strong>My Dear Trista,</strong><br><br>
+    As you celebrate your <b>17th birthday</b>, I want you to feel nothing but love,
+    peace, and the warmth of knowing how special you truly are.<br><br>
+
+    You have a gentle strength, a bright heart, and a future full of beautiful things.
+    You deserve joy, growth, and every good opportunity life can offer.<br><br>
+
+    May this year give you confidence, kindness, and courage to follow your dreams.
+    Keep shining, keep believing, and keep being the amazing person you are.<br><br>
+
+    <b>Happy Birthday, Trista. 💖🎉</b><br><br>
+    You are cherished more than you know.
+    `;
+}
+
+function countdown() {
+    const today = new Date();
+    const birthday = new Date(today.getFullYear(), 10, 18);
+    const diff = Math.ceil((birthday - today) / (1000 * 60 * 60 * 24));
+    document.getElementById("output").innerHTML = 
+        `🎂 Trista, there are <b>${diff}</b> day${diff === 1 ? '' : 's'} left until your birthday!`;
+    confetti();
+}
+
+function magicTrick() {
+    document.getElementById("output").innerHTML = `
+    Follow these steps:<br><br>
+    1. Multiply your age by 2<br>
+    2. Add 10<br>
+    3. Divide by 2<br>
+    4. Subtract your original age<br><br>
+    Your final number will always be… <b>5</b> 😉
+    `;
+    confetti();
+}
+
+function birthdayGuess() {
+    document.getElementById("output").innerHTML = `
+    Think of your birthday day (1–31).<br><br>
+    → Multiply it by 2<br>
+    → Add 5<br>
+    → Multiply by 50<br>
+    → Add your birth month (11 for November)<br><br>
+    No matter what number you get…<br><br>
+    I already know your birthday is:<br><br>
+    <b>18 November 🎉</b>
+    `;
+    confetti();
+}
+</script>
+
+<p style="margin-top:30px; font-size:16px;">💌 By Steve</p>
+
+</body>
+</html>
